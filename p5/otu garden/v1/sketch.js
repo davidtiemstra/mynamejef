@@ -93,18 +93,19 @@ let phase = 0;
 const DEBUG_PHOTO_NUMBER = 3;
 
 let use_outline = false;
-let use_text = false;
-const COLOR_CONST_DEFAULT = 0.62;
+let use_text = true;
+const COLOR_CONST_DEFAULT = 0.76;
 
 const FILL_TEXT = true;
 const MULTIPLY_WITH_CONST = true;
-const MANUAL_INVERT = true; // set to true to invert color input map, or to false to use automatic map. true is often good for patterns and false for logos.
-const WEIGHED_CONTRAST = true; // if true this combines the nutrient value based on the relative contrasts of the color channels (r,g,b), if false it only samples the channel with the highest contrast
+const MANUAL_INVERT = false; // set to true to invert color input map, or to false to use automatic map. true is often good for patterns and false for logos.
+const WEIGHED_CONTRAST = false; // if true this combines the nutrient value based on the relative contrasts of the color channels (r,g,b), if false it only samples the channel with the highest contrast
 const DEBUG_COLORS = false;
 const SHOW_RENDER_MAP = false;
 const EMBROIDER_UNDER_SATIN = false;
 const FILL_DENSITY = 2;
 const FILL_STEP = 20;
+const BLUR_PHOTO = 3; // set to 0 or false for no blur. use when fabric texture is messing with the pathfinding too much
 
 let DEFAULT_SECTIONS_PER_FLOWER = 150; // was 350
 let DEFAULT_FLOWER_SIZE_RATIO = 4.2;
@@ -154,7 +155,7 @@ const STEP_SIZE = 5; //in DU
 const NUTRIENT_BORDER = 50 + (use_outline ? OUTLINE_OFFSET + OUTLINE_WIDTH : 0); // make nutrients falloff near border
 const BORDER_STEEPNESS = 5;
 
-// let DISPLAY_RATIO = 1;
+let DISPLAY_RATIO = 1;
 
 // display ratios other than 1 do not work rn lol.
 // let DISPLAY_RATIO = 0.4; // real value for pc screen
@@ -733,6 +734,7 @@ function save_receipt(timecode){
         `nutrient_modifier: ${str(color_multiplier).slice(0,5)}`,
         `use_outline: ${use_outline ? "yes" : "no"}`,
         `use_text: ${use_text ? "yes" : "no"}`,
+        `price: ${str(19.50 + hoop_size == "l" * 10 +random()).slice(0,5)}`,
         "", "", "---"
       ],
       0,

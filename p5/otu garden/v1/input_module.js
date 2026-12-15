@@ -34,6 +34,7 @@ let picking_color = "tendril";
 
 function setup_input_module(){
     input_canvas = createCanvas(500,500);
+    pixelDensity(1);
     uncropped_file_input = createFileInput((file) => uncropped_file = handle_file(file));
     uncropped_file_input.position(x_1, y_0);
     cropped_file_input = createFileInput((file) => cropped_file = handle_file(file));
